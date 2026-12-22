@@ -17,7 +17,7 @@ dev = [
     "pytest",
     "pytest-bdd",
     "pytest-xdist",
-    "ruff>=0.16.8,<0.17",
+    "ruff>=0.17.7,<0.18",
     "pyright",
     "pytest-timeout",
     "interrogate",
@@ -28,6 +28,8 @@ include = ["syspath_hack", "tests"]
 exclude = ["**/.uv-cache/**"]
 
 [tool.ruff]
+# The rule names below first exist in 0.17.7; earlier releases skip them.
+required-version = ">=0.17.7"
 # Markdown is formatted by mdtablefix; with `preview`, ruff would also format
 # the Python blocks inside it and disagree with the document's own wrapping.
 extend-exclude = ["*.md", "*.mdc", "scripts/uv_gate.py"]
@@ -70,14 +72,14 @@ select = [
     "ANN",
     "C90",
     "PLR",
-	"no-self-use",
+	"unused-self",
 	"too-many-boolean-expressions",
 	"too-many-nested-blocks",
 ]
-ignore = ["incorrect-blank-line-before-class", "multi-line-summary-second-line"]
+ignore = ["incorrect-blank-line-before-class-docstring", "multiline-docstring-summary-on-first-line"]
 [tool.ruff.lint.per-file-ignores]
-"**/test_*.py" = ["assert", "too-many-arguments"]
-"tests/steps/*.py" = ["assert", "too-many-arguments"]
+"**/test_*.py" = ["assert", "too-many-parameters"]
+"tests/steps/*.py" = ["assert", "too-many-parameters"]
 
 [tool.ruff.lint.flake8-import-conventions]
 # Declare the banned `from` imports.
